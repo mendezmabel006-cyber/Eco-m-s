@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ed1682">
+  <meta name="description" content="Compra comida fresca y productos de consumo diario en ecomás.">
+  <title>ecomás — Compra más, paga menos</title>
+  <link rel="icon" type="image/png" href="assets/ecomas-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="tienda.js" defer></script>
+</head>
+<body>
+  <div class="top-strip"><span>Compra fácil, directo a tu puerta</span><span class="top-strip-right">Ofertas frescas todos los días <b>♥</b></span></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="ecomás, inicio"><img class="brand-logo" src="assets/ecomas-logo.png" alt="ecomás"></a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <button class="nav-link is-active" type="button" data-view="home">Inicio</button>
+      <button class="nav-link" type="button" data-view="catalog">Catálogo</button>
+      <button class="nav-link" type="button" data-view="categories">Categorías</button>
+    </nav>
+    <div class="header-tools">
+      <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="search-input" type="search" placeholder="Buscar productos..." aria-label="Buscar productos"></label>
+      <button class="account-button" id="account-open" type="button" aria-label="Iniciar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg><span>Entrar</span></button>
+      <button class="header-cart" id="cart-open" type="button" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main id="inicio" class="page-shell">
+    <section class="view is-current" id="view-home" aria-label="Página principal">
+      <div class="hero-banner">
+        <div class="hero-content"><span class="hero-kicker">COMIDA FRESCA Y BUEN PRECIO</span><h1>Tu comercio de comida<br>en un solo lugar</h1><p>Encuentra productos frescos y básicos para tu mesa con la mejor calidad y al mejor precio.</p><button class="button button-white" type="button" data-view="catalog">Comenzar a comprar <span>→</span></button></div>
+        <div class="hero-picture" role="img" aria-label="Frutas y verduras frescas del mercado"></div>
+        <div class="hero-deco" aria-hidden="true">fresco<br><strong>siempre</strong><span>✳</span></div>
+      </div>
+      <div class="section-title-row"><div><span class="section-kicker">DIRECTO DEL MERCADO</span><h2>Categorías</h2></div><button class="subtle-link" type="button" data-view="categories">Ver todas <span>→</span></button></div>
+      <div class="category-tiles" id="home-categories"></div>
+      <div class="section-title-row product-heading"><div><span class="section-kicker">LO QUE MÁS LLEVAN</span><h2>Favoritos de la semana</h2></div><button class="subtle-link" type="button" data-view="catalog">Ver catálogo <span>→</span></button></div>
+      <div class="product-grid" id="home-products"></div>
+    </section>
+
+    <section class="view" id="view-catalog" aria-label="Catálogo de productos" hidden>
+      <div class="page-heading"><div><span class="section-kicker">EL MERCADO ECOMÁS</span><h1>Productos</h1></div><span class="catalog-total" id="catalog-total"></span></div>
+      <div class="catalog-tabs" role="group" aria-label="Ordenar productos"><button class="catalog-tab is-active" type="button" data-sort="all">Todos</button><button class="catalog-tab" type="button" data-sort="offers">Ofertas</button><button class="catalog-tab" type="button" data-sort="popular">Más vendidos</button></div>
+      <div class="catalog-layout"><aside class="category-sidebar"><h2>Categorías</h2><div id="sidebar-categories"></div></aside><div class="catalog-main"><div class="active-filter" id="active-filter" hidden></div><div class="product-grid" id="catalog-products"></div><p class="empty-search" id="empty-search" hidden>No encontramos productos. Intenta con otra búsqueda.</p></div></div>
+    </section>
+
+    <section class="view" id="view-categories" aria-label="Categorías" hidden>
+      <div class="page-heading"><div><span class="section-kicker">ENCUENTRA LO QUE BUSCAS</span><h1>Categorías</h1></div></div>
+      <div class="category-directory" id="category-directory"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#inicio"><img class="brand-logo" src="assets/ecomas-logo.png" alt="ecomás"></a><span>Tu comercio de confianza, a un clic.</span><span>© 2026 ecomás</span></footer>
+  <nav class="mobile-nav" aria-label="Navegación móvil"><button class="is-active" type="button" data-view="home"><span>⌂</span>Inicio</button><button type="button" data-view="categories"><span>▦</span>Categorías</button><button type="button" id="mobile-cart"><span class="mobile-cart-icon">🛒<i id="mobile-cart-count">0</i></span>Carrito</button><button type="button" id="mobile-account"><span>♙</span>Perfil</button></nav>
+
+  <div class="overlay" id="product-overlay" hidden><section class="dialog product-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="close-button" type="button" data-close aria-label="Cerrar">×</button><div id="product-detail"></div></section></div>
+  <div class="overlay" id="account-overlay" hidden><section class="dialog account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title"><button class="close-button" type="button" data-close aria-label="Cerrar">×</button><div id="account-content"></div></section></div>
+  <div class="overlay" id="checkout-overlay" hidden><section class="dialog checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><button class="close-button" type="button" data-close aria-label="Cerrar">×</button><div id="checkout-content"></div></section></div>
+  <div class="drawer-scrim" id="drawer-scrim" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
+    <div class="drawer-heading"><div><span class="section-kicker">TU COMPRA</span><h2 id="cart-title">Mi carrito <span id="drawer-count">(0)</span></h2></div><button class="close-button drawer-close" type="button" id="cart-close" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-lines" id="cart-lines"></div><div class="cart-empty" id="cart-empty"><span>🛒</span><p>Tu carrito está vacío</p><button class="button button-pink" type="button" id="keep-shopping">Ver productos</button></div>
+    <div class="cart-summary" id="cart-summary" hidden><div class="summary-line"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div><div class="summary-line delivery-line"><span>Envío</span><span id="cart-delivery">Se calcula al continuar</span></div><div class="summary-line total-line"><span>Total estimado</span><strong id="cart-total">$0.00</strong></div><button class="button button-pink checkout-start" type="button" id="checkout-start">Continuar compra <span>→</span></button><p class="demo-caption">Prototipo de compra · sin cobros reales</p></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
